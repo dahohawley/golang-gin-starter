@@ -61,6 +61,15 @@ func (h *SampleController) SampleFail(c *gin.Context) {
 	response.Fail(c, "Sample Fail error", http.StatusUnauthorized)
 }
 
+
+// SampleCreate godoc
+// @Summary Contoh cara create data
+// @Description Bisa di trace dari repo, service, controller, router sample
+// @Tags sample
+// @Accept json
+// @Produce json
+// @Param payload body dto.CreateSample true "Create sample payload"
+// @Router /sample/ [post]
 func (h *SampleController) Create(c *gin.Context){
 	var payload dto.CreateSample
 	if err := c.ShouldBindJSON(&payload); err != nil {

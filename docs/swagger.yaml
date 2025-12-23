@@ -1,4 +1,17 @@
 definitions:
+  dto.CreateSample:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+    required:
+    - email
+    - firstName
+    - lastName
+    type: object
   map_string_string:
     additionalProperties:
       type: string
@@ -24,6 +37,24 @@ info:
   contact: {}
 paths:
   /sample/:
+    post:
+      consumes:
+      - application/json
+      description: Bisa di trace dari repo, service, controller, router sample
+      parameters:
+      - description: Create sample payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateSample'
+      produces:
+      - application/json
+      responses: {}
+      summary: Contoh cara create data
+      tags:
+      - sample
+  /sample/hello-world:
     get:
       description: Returns a sample hello world message
       produces:

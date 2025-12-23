@@ -16,6 +16,33 @@ const docTemplate = `{
     "basePath": "{{.BasePath}}",
     "paths": {
         "/sample/": {
+            "post": {
+                "description": "Bisa di trace dari repo, service, controller, router sample",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sample"
+                ],
+                "summary": "Contoh cara create data",
+                "parameters": [
+                    {
+                        "description": "Create sample payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.CreateSample"
+                        }
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/sample/hello-world": {
             "get": {
                 "description": "Returns a sample hello world message",
                 "produces": [
@@ -80,6 +107,25 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "dto.CreateSample": {
+            "type": "object",
+            "required": [
+                "email",
+                "firstName",
+                "lastName"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                }
+            }
+        },
         "map_string_string": {
             "type": "object",
             "additionalProperties": {
@@ -125,6 +171,8 @@ var SwaggerInfo = &swag.Spec{
 	Description:      "",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
+	LeftDelim:        "{{",
+	RightDelim:       "}}",
 }
 
 func init() {
