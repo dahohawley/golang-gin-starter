@@ -1,15 +1,24 @@
 package controllers
 
 import (
+	"log"
 	"net/http"
-	"sales/config"
+	"sales/dto"
+	"sales/models"
 	"sales/response"
+	"sales/services"
 
 	"github.com/gin-gonic/gin"
 )
 
 type SampleController struct {
-	DB config.Database
+	Service *services.SampleService
+}
+
+func NewSampleController(service *services.SampleService) *SampleController{
+	return &SampleController{
+		Service: service,
+	}
 }
 
 // HelloWorld godoc
@@ -18,7 +27,7 @@ type SampleController struct {
 // @Tags         sample
 // @Produce      json
 // @Success      200  {object}  map[string]string
-// @Router       /sample/ [get]
+// @Router       /sample/hello-world [get]
 func (h *SampleController) HelloWorld(c *gin.Context) {
 	responseData := map[string]string{
 		"message": "HelloWorld!",
@@ -50,4 +59,32 @@ func (h *SampleController) SampleOK(c *gin.Context) {
 // @Router       /sample/sample-fail [get]
 func (h *SampleController) SampleFail(c *gin.Context) {
 	response.Fail(c, "Sample Fail error", http.StatusUnauthorized)
+}
+
+func (h *SampleController) Create(c *gin.Context){
+	var payload dto.CreateSample
+	if err := c.ShouldBindJSON(&payload); err != nil {
+		response.Fail(c, "invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	log.Println(payload)
+	sample := models.Sample{
+		FirstName: payload.FirstName,
+		LastName:  payload.LastName,
+		Email:     payload.Email,
+	}
+
+	data, err := h.Service.Create(&sample)
+	if err != nil{
+		response.Fail(c, "Failed creating Sample")
+	}
+	
+	responseData := dto.CreateSampleResponse{
+		FirstName: data.FirstName,
+		LastName:  data.LastName,
+		Email:     data.Email,
+	}
+
+	response.OK(c, responseData, "Success Creating Sample")
 }

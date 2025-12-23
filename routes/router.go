@@ -1,8 +1,6 @@
 package routes
 
 import (
-	"sales/config"
-	"sales/controllers"
 	"sales/docs"
 
 	"github.com/gin-gonic/gin"
@@ -13,9 +11,7 @@ func RegisterRoutes(r *gin.Engine) {
 
 	registerSwaggerRoutes(r)
 
-	api := r.Group("api/v1")
-	sampleController := controllers.SampleController{
-		DB: config.DB,
-	}
-	RegisterSampleRoute(api, sampleController)
+	// Use leading slash so grouped routes register under /api/v1/...
+	api := r.Group("/api/v1")
+	RegisterSampleRoute(api)
 }

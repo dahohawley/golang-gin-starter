@@ -24,5 +24,5 @@ func (s *SampleService) Create(sample *models.Sample) (*models.Sample, error){
 		return nil, err
 	}
 
-	return sample,nil
+	return sample , nil
 }
