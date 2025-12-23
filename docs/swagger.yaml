@@ -1,0 +1,67 @@
+definitions:
+  map_string_string:
+    additionalProperties:
+      type: string
+    type: object
+  response.ApiResponse-any:
+    properties:
+      data: {}
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  response.ApiResponse-map_string_string:
+    properties:
+      data:
+        $ref: '#/definitions/map_string_string'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+info:
+  contact: {}
+paths:
+  /sample/:
+    get:
+      description: Returns a sample hello world message
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Hello world sample
+      tags:
+      - sample
+  /sample/sample-fail:
+    get:
+      description: Returns a sample error payload
+      produces:
+      - application/json
+      responses:
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ApiResponse-any'
+      summary: Sample failure response
+      tags:
+      - sample
+  /sample/sample-ok:
+    get:
+      description: Returns a sample success payload
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.ApiResponse-map_string_string'
+      summary: Sample OK response
+      tags:
+      - sample
+swagger: "2.0"
