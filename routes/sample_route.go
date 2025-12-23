@@ -3,6 +3,7 @@ package routes
 import (
 	"sales/config"
 	"sales/controllers"
+	"sales/middlewares"
 	"sales/repositories"
 	"sales/services"
 
@@ -11,6 +12,9 @@ import (
 
 func RegisterSampleRoute(rg *gin.RouterGroup) {
 	sample := rg.Group("/sample")
+
+	/* Handle Authorization hanya untuk endpoint /sample */
+	sample.Use(middlewares.BasicAuth())
 
 	sampleRepo := repositories.NewSampleRepository(config.DB)
 	sampleService := services.NewSampleService(sampleRepo)
